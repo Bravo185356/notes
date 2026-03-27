@@ -1,0 +1,83 @@
+﻿@use "sass:color";
+@use "variables" as *;
+
+.btn {
+	display: inline-flex;
+	justify-content: center;
+	align-items: center;
+	padding: 0.5rem 1rem;
+	font: inherit;
+	font-weight: 600;
+	text-decoration: none;
+	border: none;
+	border-radius: $radius-sm;
+	transition: background $transition-fast,
+	opacity $transition-fast,
+	border-color $transition-fast,
+	color $transition-fast;
+	cursor: pointer;
+
+	&:disabled {
+		cursor: not-allowed;
+		opacity: 0.45;
+	}
+
+	&:focus-visible {
+		@include focus-ring;
+	}
+}
+
+.btn--small {
+	padding: 0.4rem 0.75rem;
+	font-size: 0.875rem;
+}
+
+.btn--icon {
+	flex-shrink: 0;
+	padding: 0.5rem;
+	font-size: 1.25rem;
+	line-height: 1;
+}
+
+.btn--primary {
+	color: #fff;
+	background: $color-accent;
+
+	&:hover:not(:disabled) {
+		color: #fff;
+		background: $color-accent-hover;
+	}
+}
+
+.btn--ghost {
+	color: $color-text;
+	background: transparent;
+	border: 1px solid $color-border;
+
+	&:hover:not(:disabled) {
+		background: $color-surface-elevated;
+	}
+}
+
+.btn--danger {
+	color: color.adjust($color-danger, $lightness: 10%);
+	background: $color-danger-soft;
+
+	&:hover:not(:disabled) {
+		background: rgba($color-danger, 0.28);
+	}
+}
+
+.btn--dashed {
+	color: $color-text-muted;
+	background: transparent;
+	border: 1px dashed $color-border;
+	transition: color $transition-fast,
+	border-color $transition-fast,
+	background $transition-fast;
+
+	&:hover:not(:disabled) {
+		color: $color-accent;
+		border-color: rgba($color-accent, 0.45);
+	}
+}
